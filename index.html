@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Peyman Moharrami | Portfolio</title>
 
-    <!-- Plyr CSS -->
-    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
 
     <style>
         :root {
@@ -394,54 +392,6 @@
         }
         .project-thumb:hover img { transform: scale(1.02); }
 
-        /* --- Motion video cards --- */
-        .video-card {
-            animation: fadeIn 0.4s ease-in-out;
-            direction: ltr;
-            min-width: 0;
-        }
-        .video-wrap {
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid #222;
-            background: #000;
-            transition: border-color 0.3s ease;
-        }
-        .video-wrap:hover { border-color: #333; }
-        .video-wrap .plyr {
-            --plyr-color-main: #22c55e;
-            --plyr-video-background: #000;
-            --plyr-control-radius: 10px;
-            --plyr-control-spacing: 8px;
-            border-radius: 18px;
-            width: 100%;
-            min-width: 0;
-        }
-        /* Square (1:1) player */
-        .video-wrap .plyr:not(.plyr--fullscreen-active) {
-            aspect-ratio: 1 / 1;
-        }
-        .video-wrap .plyr video {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: contain;
-        }
-        .video-wrap .plyr.plyr--fullscreen-active { aspect-ratio: auto; }
-        /* Big centered play button */
-        .video-wrap .plyr__control--overlaid {
-            display: flex !important;
-            padding: 18px;
-        }
-        .video-wrap .plyr--playing .plyr__control--overlaid { display: none !important; }
-        /* Bottom bar: play on the left, fullscreen on the right */
-        .video-wrap .plyr__controls {
-            justify-content: space-between;
-            padding: 10px 12px;
-            background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0));
-        }
-        .video-wrap .plyr__control { flex: 0 0 auto; }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -741,9 +691,6 @@
         <div class="lb-counter" id="lbCounter">1 / 1</div>
     </div>
 
-    <!-- Plyr JS -->
-    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
-
     <script>
         const projectsData = {
             logo: { title: 'Logo', columns: 3, images: [
@@ -775,14 +722,6 @@
                 'https://www.mediafire.com/convkey/7f71/rxxg2pj0q3abwn7bg.jpg?size_id=5',
                 'https://www.mediafire.com/convkey/e607/mizusmn6zg71ipwbg.jpg?size_id=5',
                 'https://www.mediafire.com/convkey/f407/sugbv4b8zo00trubg.jpg?size_id=5'
-            ]},
-            motion: { title: 'Motion', type: 'videos', videos: [
-                'https://download1324.mediafire.com/toyq6n1sqdjgTawRWpnrFn9rqnhO7ftRP2VIOQmD_R9phl1qJmk8QaHnAzvcKpntpDEXXO8eZ8dpzbt1M7Y3VtKP1krQfIYZzdB6zoVFBKi33p93IVvU5StnRg5UiO9wmBPPjjXcnRs_h94QXY0NWTNmua-pJvL57K2vX4ioMAfEsA/h5no3ndbbu7iqsz/7R+v1+Render.mp4',
-                'https://download1586.mediafire.com/9hbihsp9xw8gXN7yOh1Y1nYp_INCbJ3zEoRwYBWTXRp2c4bcbHWl6lZEL_1HjdFh6dIB9Td0TnCoaPj4BIj_BG7-b29xfWrOLHOd0PNas4IHmj0kTrnWAQr7dmYdhDbIUgPJmPPQX1xj-x2P8P6koLpr9zi-5MpfdjsV2GPYucNznA/vjb6o5v06hlwkzg/Zavi+v1+x265.mp4',
-                'https://download1529.mediafire.com/ktbr89ykqytg2T3Tgmk4nSmbnmfEfxSgsSTwSbaaWISNtwfnNCaEKcWpo-8mLPvcUz8ECFJK7ZZfl-Z6nbhRSja8NbfQ7OCUai-03orsPGgrX966xzbxIWcTXvyQ8y8OGqVKU2NTVb_uWtiyj1VdOdRBiM6XELKFWZOnL_ByrKYQig/vvmxt7cyc8y14xk/Axon+v1+Render.mp4',
-                'https://download1530.mediafire.com/c5v3lfteicrgzlt-B-GGL6-2JGo3IlqmIV1HDCCbCTceQ8KAgSoGBqecxbKJ-8cEnJgJyXJzuGTXnzBagpa4zQl1_lZZGGGSgV8NEIn9NaWeC96wkuAwQGUbSIZfrn55a4Wi522qanszJpxNS0unDnf3wmIUcD-Dva5T4A8SYU6TzA/jobj5vun1kkvufq/Royara+v2+x265.mp4',
-                'https://download1348.mediafire.com/mfqytbkb7vagVl89af5JxLtVy-_F3EP471NX6ymJU9IYEzCebreusvA6dSKg6qOk-KyaVK7uHKnPtUeSamVt8vqbYxdcIkAYfz9tWtWvyhYm4288e5fLIfJIXCvhXgJUOjNeHUmlGuW0-CHRdCMD3uJfrmAO236atG3mmxuuohMMew/0gz3hf40okwq80f/Sabahome+v1+Render.mp4',
-                'https://download1583.mediafire.com/ujdh1r9cstpgjNWfddvRu5jeF_snq0G9M8EG3BqEs0tqT50QY1C8odcW6QhNGjaZIHrNzIf5hTjXpZdwfzOM87XQHQPkkKXB3WFPPhjZ18Ld_y9ak73_EbdZLePsD2e5r1ibAlNzwJUajf-XQBDlEZ6AMN7UM4Ltg3DVz672GJvriA/xozzavw1iox42ey/Sibizoo+v1+Render.mp4'
             ]},
             '3d': { title: '3D Model', columns: 3, images: [
                 'https://www.mediafire.com/convkey/a652/45vakisy5uons34bg.jpg?size_id=6',
@@ -874,7 +813,6 @@
 
         const tabsContainer = document.getElementById('tabsContainer');
         const projectContainer = document.getElementById('projectContainer');
-        let plyrInstances = [];
 
         let tabsIsDown = false;
         let tabsStartX = 0;
@@ -928,13 +866,6 @@
             tabsContainer.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
         }
 
-        function destroyAllPlyr() {
-            plyrInstances.forEach(p => {
-                try { p.destroy(); } catch (e) {}
-            });
-            plyrInstances = [];
-        }
-
         function filterProjects(categoryKey, element, skipScroll) {
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             if (element) {
@@ -945,54 +876,8 @@
                 if (firstTab) firstTab.classList.add('active');
             }
 
-            destroyAllPlyr();
-
             const data = projectsData[categoryKey];
             if (!data) return;
-
-            // ===== MOTION / MULTI-VIDEO GRID (3 per row) =====
-            if (data.type === 'videos') {
-                projectContainer.className = 'projects-grid grid-3';
-                projectContainer.innerHTML = '';
-
-                data.videos.forEach((src, i) => {
-                    const card = document.createElement('div');
-                    card.className = 'video-card';
-                    card.innerHTML = `
-                        <div class="video-wrap">
-                            <video id="motionVideo${i}" playsinline controls controlsList="nodownload" preload="metadata">
-                                <source src="${src}" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
-                    `;
-                    projectContainer.appendChild(card);
-                });
-
-                // Initialize one Plyr instance per video
-                data.videos.forEach((src, i) => {
-                    const videoEl = document.getElementById('motionVideo' + i);
-                    if (!videoEl) return;
-                    const player = new Plyr(videoEl, {
-                        controls: ['play-large', 'play', 'fullscreen'],
-                        ratio: '1:1',
-                        clickToPlay: true,
-                        hideControls: false,
-                        autoplay: false,
-                        muted: false,
-                        fullscreen: { enabled: true, iosNative: true },
-                        keyboard: { focused: true, global: false }
-                    });
-                    // Only one video may play at a time
-                    player.on('play', () => {
-                        plyrInstances.forEach(other => {
-                            if (other !== player && !other.paused) other.pause();
-                        });
-                    });
-                    plyrInstances.push(player);
-                });
-                return;
-            }
 
             // ===== IMAGE GALLERY TABS =====
             projectContainer.className = 'projects-grid';
